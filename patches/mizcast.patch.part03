@@ -11101,11 +11101,15 @@ index 6115c4e..7212755 100644
      END
    END
 diff --git a/frontend/data/locale/en-US.ini b/frontend/data/locale/en-US.ini
-index 3046ec3..c53744e 100644
+index 3046ec3..54c6adf 100644
 --- a/frontend/data/locale/en-US.ini
 +++ b/frontend/data/locale/en-US.ini
-@@ -127,13 +127,13 @@ PluginsFailedToLoad.Title="Plugin Load Error"
- PluginsFailedToLoad.Text="The following OBS plugins failed to load:\n\n%1\nPlease update or remove these plugins."
+@@ -124,16 +124,16 @@ ComingSoon="Coming Soon"
+ 
+ # warning for plugin load failures
+ PluginsFailedToLoad.Title="Plugin Load Error"
+-PluginsFailedToLoad.Text="The following OBS plugins failed to load:\n\n%1\nPlease update or remove these plugins."
++PluginsFailedToLoad.Text="The following MizCast Studio plugins failed to load:\n\n%1\nPlease update or remove these plugins."
  
  # warning if program already open
 -AlreadyRunning.Title="OBS is already running"
@@ -11122,7 +11126,7 @@ index 3046ec3..c53744e 100644
  CrashHandling.Labels.PrivacyNotice="You can also choose to automatically upload the most recent crash report to the OBSProject.<br /><br />Please read the <a href='https://obsproject.com/privacy-policy'>Privacy Policy</a> before uploading any files and pay special attention to the parts regarding file uploads."
  CrashHandling.Checkbox.SendReport="I have read the privacy policy and consent to the upload."
  CrashHandling.Buttons.LaunchSafe="Run in Safe Mode"
-@@ -143,7 +143,7 @@ CrashHandling.Errors.Title="Crash Log Upload Error"
+@@ -143,16 +143,16 @@ CrashHandling.Errors.Title="Crash Log Upload Error"
  
  # Plugin Manager Load Failure
  PluginFailure.Dialog.Title="Plugin Errors"
@@ -11131,6 +11135,56 @@ index 3046ec3..c53744e 100644
  PluginFailure.Dialog.Continue="Dismiss"
  PluginFailure.Dialog.Open="Open Plugin Manager"
  
+ # Safe Mode Restart Option
+-SafeMode.Restart="Do you want to restart OBS in Safe Mode (third-party plugins, scripting, and WebSockets disabled)?"
+-SafeMode.RestartNormal="Do you want to restart OBS in Normal Mode?"
++SafeMode.Restart="Do you want to restart MizCast Studio in Safe Mode (third-party plugins, scripting, and WebSockets disabled)?"
++SafeMode.RestartNormal="Do you want to restart MizCast Studio in Normal Mode?"
+ 
+ ChromeOS.Title="Unsupported Platform"
+-ChromeOS.Text="OBS appears to be running inside a ChromeOS container. This platform is unsupported."
++ChromeOS.Text="MizCast Studio appears to be running inside a ChromeOS container. This platform is unsupported."
+ 
+ Wine.Title="Wine detected"
+ Wine.Text="Running OBS in Wine is unsupported, and many features such as capture or device sources will not work or only in limited capacity.<br><br>It is recommended to run a native version of OBS instead, for example <a href='https://flathub.org/apps/details/com.obsproject.Studio'>our Flatpak version</a> or your operating system's packages."
+@@ -183,7 +183,7 @@ Auth.StreamInfo="Stream Information"
+ TwitchAuth.Stats="Twitch Stats"
+ TwitchAuth.Feed="Twitch Activity Feed"
+ TwitchAuth.TwoFactorFail.Title="Could not query stream key"
+-TwitchAuth.TwoFactorFail.Text="OBS was unable to connect to your Twitch account. Please make sure two-factor authentication is set up in your <a href='https://www.twitch.tv/settings/security'>Twitch security settings</a> as this is required to stream."
++TwitchAuth.TwoFactorFail.Text="MizCast Studio was unable to connect to your Twitch account. Please make sure two-factor authentication is set up in your <a href='https://www.twitch.tv/settings/security'>Twitch security settings</a> as this is required to stream."
+ RestreamAuth.Channels="Restream Channels"
+ 
+ # copy filters
+@@ -297,11 +297,11 @@ Updater.Skip="Skip Version"
+ Updater.NoUpdatesAvailable.Title="No updates available"
+ Updater.NoUpdatesAvailable.Text="No updates are currently available"
+ Updater.BranchNotFound.Title="Update Channel Removed"
+-Updater.BranchNotFound.Text="Your selected update channel is no longer available, OBS has been reset to the default."
++Updater.BranchNotFound.Text="Your selected update channel is no longer available, MizCast Studio has been reset to the default."
+ Updater.RepairButUpdatesAvailable.Title="Integrity Check Unavailable"
+-Updater.RepairButUpdatesAvailable.Text="Checking file integrity is only possible for the latest version available. Use Help → Check For Updates to verify and update your OBS installation."
++Updater.RepairButUpdatesAvailable.Text="Checking file integrity is only possible for the latest version available. Use Help → Check For Updates to verify and update your MizCast Studio installation."
+ Updater.RepairConfirm.Title="Confirm Integrity Check"
+-Updater.RepairConfirm.Text="Starting the integrity check will scan your OBS installation for corruption and redownload broken/modified files. This may take a moment.\n\nDo you wish to proceed?"
++Updater.RepairConfirm.Text="Starting the integrity check will scan your MizCast Studio installation for corruption and redownload broken/modified files. This may take a moment.\n\nDo you wish to proceed?"
+ Updater.FailedToLaunch="Failed to launch updater"
+ 
+ # quick transitions
+@@ -407,11 +407,11 @@ ConfirmStopRecord.Text="Are you sure you want to stop recording?"
+ 
+ # confirm bandwidth test dialog box
+ ConfirmBWTest.Title="Start Bandwidth Test?"
+-ConfirmBWTest.Text="You have OBS configured in bandwidth test mode. This mode allows for network testing without your channel going live. Once you are done testing, you will need to disable it in order for viewers to be able to see your stream.\n\nDo you want to continue?"
++ConfirmBWTest.Text="You have MizCast Studio configured in bandwidth test mode. This mode allows for network testing without your channel going live. Once you are done testing, you will need to disable it in order for viewers to be able to see your stream.\n\nDo you want to continue?"
+ 
+ # confirm exit dialog box
+ ConfirmExit.Title="Active Outputs"
+-ConfirmExit.Text="OBS is still currently active. All streams/recordings will be shut down."
++ConfirmExit.Text="MizCast Studio is still currently active. All streams/recordings will be shut down."
+ 
+ # confirm delete dialog box
+ ConfirmRemove.Title="Confirm Remove"
 @@ -470,7 +470,7 @@ Output.BroadcastStartFailed="Failed to start broadcast"
  Output.BroadcastStopFailed="Failed to stop broadcast"
  
@@ -11140,7 +11194,52 @@ index 3046ec3..c53744e 100644
  LogUploadDialog.Labels.PrivacyNotice="Please read the <a href='https://obsproject.com/privacy-policy'>Privacy Policy</a> and its section regarding file uploads before uploading any files."
  LogUploadDialog.Labels.Progress="Log upload in progress. Please wait..."
  LogUploadDialog.Labels.Description.AppLog="Your log file has been uploaded. You can now share the URL for debugging or support purposes."
-@@ -526,8 +526,8 @@ MissingFiles.NoMissing.Text="No files appear to be missing."
+@@ -483,23 +483,23 @@ LogUploadDialog.Errors.Template="An error occurred while trying to upload the fi
+ LogUploadDialog.Errors.NoLogFile="No file to upload found or file was empty."
+ 
+ # remux dialog
+-Remux.SourceFile="OBS Recording"
++Remux.SourceFile="MizCast Recording"
+ Remux.TargetFile="Target File"
+ Remux.Remux="Remux"
+ Remux.Stop="Stop Remuxing"
+ Remux.ClearFinished="Clear Finished Items"
+ Remux.ClearAll="Clear All Items"
+-Remux.OBSRecording="OBS Recording"
++Remux.OBSRecording="MizCast Recording"
+ Remux.FinishedTitle="Remuxing finished"
+ Remux.Finished="Recording remuxed"
+ Remux.FinishedError="Recording remuxed, but the file may be incomplete"
+-Remux.SelectRecording="Select OBS Recording..."
++Remux.SelectRecording="Select MizCast Recording..."
+ Remux.SelectTarget="Select target file..."
+ Remux.FileExistsTitle="Target files exist"
+ Remux.FileExists="The following target files already exist. Do you want to replace them?"
+ Remux.ExitUnfinishedTitle="Remuxing in progress"
+ Remux.ExitUnfinished="Remuxing is not finished, stopping now may render the target file unusable.\nAre you sure you want to stop remuxing?"
+-Remux.HelpText="Drop files in this window to remux, or select an empty \"OBS Recording\" cell to browse for a file."
++Remux.HelpText="Drop files in this window to remux, or select an empty \"MizCast Recording\" cell to browse for a file."
+ Remux.NoFilesAddedTitle="No remuxing file added"
+ Remux.NoFilesAdded="No file is added to remux. Drop a folder containing one or more video files."
+ 
+@@ -507,7 +507,7 @@ Remux.NoFilesAdded="No file is added to remux. Drop a folder containing one or m
+ MissingFiles="Missing Files"
+ MissingFiles.MissingFile="Missing File"
+ MissingFiles.NewFile="New File"
+-MissingFiles.HelpText="Some files are missing since you last used OBS."
++MissingFiles.HelpText="Some files are missing since you last used MizCast Studio."
+ MissingFiles.Clear="<cleared>"
+ MissingFiles.NumFound="Found %1 of %2"
+ MissingFiles.Search="Search Directory..."
+@@ -519,33 +519,33 @@ MissingFiles.Replaced="Replaced"
+ MissingFiles.Cleared="Cleared"
+ MissingFiles.Found="Found"
+ MissingFiles.AutoSearch="Additional file matches found"
+-MissingFiles.AutoSearchText="OBS has found additional matches for missing files in that directory. Would you like to add them?"
++MissingFiles.AutoSearchText="MizCast Studio has found additional matches for missing files in that directory. Would you like to add them?"
+ MissingFiles.NoMissing.Title="Missing Files Check"
+ MissingFiles.NoMissing.Text="No files appear to be missing."
+ 
  # macOS permissions dialog
  MacPermissions.MenuAction="Review App Permissions..."
  MacPermissions.Title="Review App Permissions"
@@ -11151,7 +11250,21 @@ index 3046ec3..c53744e 100644
  MacPermissions.AccessGranted="Access Granted"
  MacPermissions.RequestAccess="Request Access"
  MacPermissions.OpenPreferences="Open %1 Preferences"
-@@ -545,7 +545,7 @@ MacPermissions.Continue="Continue"
+ MacPermissions.Item.ScreenRecording="Screen Recording"
+-MacPermissions.Item.ScreenRecording.Details="OBS requires this permission to be able to capture your screen."
++MacPermissions.Item.ScreenRecording.Details="MizCast Studio requires this permission to be able to capture your screen."
+ MacPermissions.Item.Camera="Camera"
+ MacPermissions.Item.Camera.Details="This permission is needed in order to capture content from a webcam or capture card."
+ MacPermissions.Item.Microphone="Microphone"
+-MacPermissions.Item.Microphone.Details="OBS requires this permission if you want to capture your microphone or an external audio device."
++MacPermissions.Item.Microphone.Details="MizCast Studio requires this permission if you want to capture your microphone or an external audio device."
+ MacPermissions.Item.InputMonitoring="Input Monitoring"
+-MacPermissions.Item.InputMonitoring.Details="This permission is required for hotkeys to work while OBS is in the background."
++MacPermissions.Item.InputMonitoring.Details="This permission is required for hotkeys to work while MizCast Studio is in the background."
+ MacPermissions.Item.Accessibility="Accessibility"
+-MacPermissions.Item.Accessibility.Details="On older installations, OBS may be listed in \"Accessibility\" instead of \"Input Monitoring\"."
++MacPermissions.Item.Accessibility.Details="On older installations, MizCast Studio may be listed in \"Accessibility\" instead of \"Input Monitoring\"."
+ MacPermissions.Continue="Continue"
  
  # Source leak error message
  SourceLeak.Title="Source Cleanup Error"
@@ -11160,18 +11273,38 @@ index 3046ec3..c53744e 100644
  
  # audio device names
  Basic.DesktopDevice1="Desktop Audio"
-@@ -932,8 +932,8 @@ Basic.Settings.General.UpdateChannelDefault="(Default)"
+@@ -628,7 +628,7 @@ Basic.Main.RemigrateSceneCollection.Title="Update Scene Collection Resolution"
+ Basic.Main.RemigrateSceneCollection.Text="Do you want to update the scene collection resolution of \"%1\" to match the current profile's canvas resolution of %2x%3?"
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.Active="Cannot update scene collection resolution while outputs are active."
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.UnknownBaseResolution="Failed to update scene collection resolution. The original resolution is unknown."
+-Basic.Main.RemigrateSceneCollection.CannotMigrate.FailedVideoReset="Reset not possible: Changing OBS resolution failed."
++Basic.Main.RemigrateSceneCollection.CannotMigrate.FailedVideoReset="Reset not possible: Changing MizCast Studio resolution failed."
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.BaseResolutionMatches="Reset not possible: Current resolution already the base resolution of scene collection."
+ 
+ # add profile dialog
+@@ -931,9 +931,9 @@ Basic.Settings.General.UpdateChannelDisabled="(Disabled)"
+ Basic.Settings.General.UpdateChannelDefault="(Default)"
  Basic.Settings.General.EnableAutoUpdates="Automatically check for updates on startup"
  Basic.Settings.General.OpenStatsOnStartup="Open stats dialog on startup"
- Basic.Settings.General.HideOBSWindowsFromCapture="Hide OBS windows from screen capture"
+-Basic.Settings.General.HideOBSWindowsFromCapture="Hide OBS windows from screen capture"
 -Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="This setting will hide all non-projector OBS Studio windows from being captured by OBS and affects \nother applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
 -Basic.Settings.General.HideOBSWindowsFromCapture.Message="Enabling this option hides all non-projector OBS Studio windows from being captured by OBS and affects other applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
-+Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="This setting will hide all non-projector MizCast Studio windows from being captured by OBS and affects \nother applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
-+Basic.Settings.General.HideOBSWindowsFromCapture.Message="Enabling this option hides all non-projector MizCast Studio windows from being captured by OBS and affects other applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
++Basic.Settings.General.HideOBSWindowsFromCapture="Hide MizCast Studio windows from screen capture"
++Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="This setting will hide all non-projector MizCast Studio windows from being captured by MizCast Studio and affects \nother applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
++Basic.Settings.General.HideOBSWindowsFromCapture.Message="Enabling this option hides all non-projector MizCast Studio windows from being captured by MizCast Studio and affects other applications, such as conferencing, screen sharing, remote support, screenshots, and other capture software."
  Basic.Settings.General.WarnBeforeStartingStream="Show confirmation dialog when starting streams"
  Basic.Settings.General.WarnBeforeStoppingStream="Show confirmation dialog when stopping streams"
  Basic.Settings.General.WarnBeforeStoppingRecord="Show confirmation dialog when stopping recording"
-@@ -1503,13 +1503,15 @@ BrowserSource.EnableHardwareAcceleration="Enable Browser Source Hardware Acceler
+@@ -1262,7 +1262,7 @@ Basic.Settings.Audio.PeakMeterType="Peak Meter Type"
+ Basic.Settings.Audio.PeakMeterType.SamplePeak="Sample Peak"
+ Basic.Settings.Audio.PeakMeterType.TruePeak="True Peak (Higher CPU usage)"
+ Basic.Settings.Audio.MultichannelWarning.Enabled="WARNING: Surround sound audio is enabled."
+-Basic.Settings.Audio.MultichannelWarning="If streaming, check to see if your streaming service supports both surround sound ingest and surround sound playback. For instance, Facebook 360 Live fully supports surround sound; YouTube Live supports 5.1 audio ingest (and playback on TVs).\n\nOBS audio filters are compatible with surround sound, though VST plugin support isn't guaranteed."
++Basic.Settings.Audio.MultichannelWarning="If streaming, check to see if your streaming service supports both surround sound ingest and surround sound playback. For instance, Facebook 360 Live fully supports surround sound; YouTube Live supports 5.1 audio ingest (and playback on TVs).\n\nMizCast Studio audio filters are compatible with surround sound, though VST plugin support isn't guaranteed."
+ Basic.Settings.Audio.MultichannelWarning.Title="Enable surround sound audio?"
+ Basic.Settings.Audio.MultichannelWarning.Confirm="Are you sure you want to enable surround sound audio?"
+ Basic.Settings.Audio.Devices="Global Audio Devices"
+@@ -1503,17 +1503,19 @@ BrowserSource.EnableHardwareAcceleration="Enable Browser Source Hardware Acceler
  
  # about dialog
  About="About"
@@ -11189,15 +11322,40 @@ index 3046ec3..c53744e 100644
  
  # Drag-drop URL
  AddUrl.Title="Add Source via URL"
-@@ -1542,7 +1544,7 @@ XSplitBroadcaster="XSplit Broadcaster"
+-AddUrl.Text="You have dragged a URL into OBS. This will automatically add the link as a source. Continue?"
++AddUrl.Text="You have dragged a URL into MizCast Studio. This will automatically add the link as a source. Continue?"
+ AddUrl.Text.Url="URL: %1"
+ 
+ # Dynamic output size
+@@ -1531,7 +1533,7 @@ Importer.HelpText="Add files to this window to import collections from OBS or ot
+ Importer.Path="Collection Path"
+ Importer.Program="Detected Application"
+ Importer.AutomaticCollectionPrompt="Automatically Search for Scene Collections"
+-Importer.AutomaticCollectionText="OBS can automatically find importable scene collections from supported third-party programs. Would you like OBS to automatically find collections for you?\n\nYou can change this later in Settings > General > Importers."
++Importer.AutomaticCollectionText="MizCast Studio can automatically find importable scene collections from supported third-party programs. Would you like MizCast Studio to automatically find collections for you?\n\nYou can change this later in Settings > General > Importers."
+ Importer.SelectFile="Browse..."
+ 
+ # Importers
+@@ -1542,8 +1544,8 @@ XSplitBroadcaster="XSplit Broadcaster"
  
  # OBS restart
  Restart="Restart"
 -NeedsRestart="OBS Studio needs to be restarted. Do you want to restart now?"
+-LoadProfileNeedsRestart="Profile contains settings that require restarting OBS:\n%1\n\nDo you want to restart OBS for these settings to take effect?"
 +NeedsRestart="MizCast Studio needs to be restarted. Do you want to restart now?"
- LoadProfileNeedsRestart="Profile contains settings that require restarting OBS:\n%1\n\nDo you want to restart OBS for these settings to take effect?"
++LoadProfileNeedsRestart="Profile contains settings that require restarting MizCast Studio:\n%1\n\nDo you want to restart MizCast Studio for these settings to take effect?"
  
  # Context Bar
+ ContextBar.NoSelectedSource="No source selected"
+@@ -1657,7 +1659,7 @@ FailedToStartStream.FailedToCreateMultitrackVideoService="Failed to create multi
+ FailedToStartStream.FailedToCreateMultitrackVideoOutput="Failed to create multitrack video RTMP output"
+ FailedToStartStream.EncoderNotAvailable="NVENC not available.\n\nFailed to find encoder type '%1'"
+ FailedToStartStream.FailedToCreateVideoEncoder="Failed to create video encoder '%1' (type: '%2')"
+-FailedToStartStream.FailedToGetOBSVideoInfo="Failed to get OBS video info while creating encoder '%1' (type: '%2')"
++FailedToStartStream.FailedToGetOBSVideoInfo="Failed to get MizCast Studio video info while creating encoder '%1' (type: '%2')"
+ FailedToStartStream.FailedToCreateAudioEncoder="Failed to create audio encoder"
+ FailedToStartStream.NoRTMPURLInConfig="Config does not contain stream target RTMP(S) URL"
+ FailedToStartStream.FallbackToDefault="Starting the stream using %1 failed; do you want to retry using single encode settings?"
 @@ -1678,7 +1680,7 @@ MultitrackVideo.IncompatibleSettings.AudioChannelsMultiple="%1 requires multiple
  # Plugin Manager window
  Basic.OpenPluginManager="Plugin Manager"
@@ -11217,12 +11375,19 @@ index 3046ec3..c53744e 100644
  PluginManager.Section.Missing.Description="These plugins were previously installed but can no longer be found."
  PluginManager.Button.Enable="Enable %1 plugin"
 diff --git a/frontend/data/locale/id-ID.ini b/frontend/data/locale/id-ID.ini
-index b7bd90d..c8e17d3 100644
+index b7bd90d..43e24a5 100644
 --- a/frontend/data/locale/id-ID.ini
 +++ b/frontend/data/locale/id-ID.ini
-@@ -115,8 +115,8 @@ PluginsFailedToLoad.Text="Plugin OBS berikut ini gagal untuk memuat:\n\n%1\nMoho
- AlreadyRunning.Title="OBS sudah berjalan"
- AlreadyRunning.Text="OBS sudah berjalan! Kecuali jika Anda bermaksud melakukan ini, harap matikan semua instansi-instansi OBS yang ada sebelum mencoba menjalankan instansi baru. Jika Anda mengatur OBS untuk diminimalkan ke baki sistem, mohon diperiksa apakah OBS masih berjalan atau tidak."
+@@ -111,12 +111,12 @@ Grid="Kisi-kisi"
+ Automatic="Otomatis"
+ ComingSoon="Segera Hadir"
+ PluginsFailedToLoad.Title="Kesalahan Memuat Plugin"
+-PluginsFailedToLoad.Text="Plugin OBS berikut ini gagal untuk memuat:\n\n%1\nMohon perbarui atau hapus plugin tersebut."
+-AlreadyRunning.Title="OBS sudah berjalan"
+-AlreadyRunning.Text="OBS sudah berjalan! Kecuali jika Anda bermaksud melakukan ini, harap matikan semua instansi-instansi OBS yang ada sebelum mencoba menjalankan instansi baru. Jika Anda mengatur OBS untuk diminimalkan ke baki sistem, mohon diperiksa apakah OBS masih berjalan atau tidak."
++PluginsFailedToLoad.Text="Plugin MizCast Studio berikut ini gagal untuk memuat:\n\n%1\nMohon perbarui atau hapus plugin tersebut."
++AlreadyRunning.Title="MizCast Studio sudah berjalan"
++AlreadyRunning.Text="MizCast Studio sudah berjalan! Kecuali jika Anda bermaksud melakukan ini, harap matikan semua instansi-instansi MizCast Studio yang ada sebelum mencoba menjalankan instansi baru. Jika Anda mengatur MizCast Studio untuk diminimalkan ke baki sistem, mohon diperiksa apakah MizCast Studio masih berjalan atau tidak."
  AlreadyRunning.LaunchAnyway="Tetap Luncurkan"
 -CrashHandling.Dialog.Title="Galat OBS Studio Terdeteksi"
 -CrashHandling.Labels.Text="OBS Studio tidak dinonaktifkan dengan benar.\n\nJalankan dalam Mode Aman (plugin pihak ketiga, skrip, dan WebSocket dinonaktifkan)?"
@@ -11231,7 +11396,7 @@ index b7bd90d..c8e17d3 100644
  CrashHandling.Labels.PrivacyNotice="Anda juga bisa memilih untuk mengunggah otomatis laporan galat terkini ke OBSProject.<br /><br />Mohon membaca <a href='https://obsproject.com/privacy-policy'>Kebijakan Privasi</a> sebelum mengunggah berkas apapun dan perhatikan secara seksama khusus pada bagian yang terkait dengan pengunggahan berkas."
  CrashHandling.Checkbox.SendReport="Saya sudah membaca dan menyetujui kebijakan privasinya untuk mengunggah. "
  CrashHandling.Buttons.LaunchSafe="Jalankan dalam Mode Aman"
-@@ -124,7 +124,7 @@ CrashHandling.Buttons.LaunchNormal="Jalankan dalam Mode Biasa"
+@@ -124,13 +124,13 @@ CrashHandling.Buttons.LaunchNormal="Jalankan dalam Mode Biasa"
  CrashHandling.Errors.UploadJSONError="Sebuah galat terjadi saat mencoba mengunggah laporan galat terkini. Mohon coba lagi nanti."
  CrashHandling.Errors.Title="Galat Unggah Laporan Galat"
  PluginFailure.Dialog.Title="Galat Plugin"
@@ -11239,7 +11404,52 @@ index b7bd90d..c8e17d3 100644
 +PluginFailure.Labels.Text="MizCast Studio tadi tidak dapat memuat semua plugin pihak-ketiga.\n\nDetail lebih lanjut ada di dalam pengelola plugin."
  PluginFailure.Dialog.Continue="Bubarkan"
  PluginFailure.Dialog.Open="Buka Pengelola Plugin"
- SafeMode.Restart="Apakah Anda ingin mengaktifkan ulang OBS dalam Mode Aman (plugin pihak ketiga, skrip, dan WebSockets dinonaktifkan)?"
+-SafeMode.Restart="Apakah Anda ingin mengaktifkan ulang OBS dalam Mode Aman (plugin pihak ketiga, skrip, dan WebSockets dinonaktifkan)?"
+-SafeMode.RestartNormal="Apakah Anda ingin mengaktifkan ulang OBS dalam Mode Biasa?"
++SafeMode.Restart="Apakah Anda ingin mengaktifkan ulang MizCast Studio dalam Mode Aman (plugin pihak ketiga, skrip, dan WebSockets dinonaktifkan)?"
++SafeMode.RestartNormal="Apakah Anda ingin mengaktifkan ulang MizCast Studio dalam Mode Biasa?"
+ ChromeOS.Title="Platform Tidak Didukung"
+-ChromeOS.Text="Tampaknya OBS berjalan di dalam kontainer ChromeOS. Platform ini tidak didukung."
++ChromeOS.Text="Tampaknya MizCast Studio berjalan di dalam kontainer ChromeOS. Platform ini tidak didukung."
+ Wine.Title="Terdeteksi Wine"
+ Wine.Text="Menjalankan OBS di Wine sedang tidak didukung, dan fitur lain seperti menangkap layar atau sumber perangkat tidak akan bisa atau terbatas.<br><br>Kami anjurkan untuk menjalankan OBS yang versi natif saja, contohnya <a href='https://flathub.org/apps/details/com.obsproject.Studio'>versi Flatpak kami</a> atau untuk sistem operasi Anda."
+ DockCloseWarning.Title="Menutup Jendela yang Bisa di Dok"
+@@ -154,7 +154,7 @@ Auth.StreamInfo="Informasi Streaming"
+ TwitchAuth.Stats="Statistik Twitch"
+ TwitchAuth.Feed="Umpan Aktivitas Twitch"
+ TwitchAuth.TwoFactorFail.Title="Tidak bisa meminta kunci stream"
+-TwitchAuth.TwoFactorFail.Text="OBS tidak dapat terhubung ke akun Twitch Anda. Mohon pastikan autentikasi dua faktor diatur di <a href='https://www.twitch.tv/settings/security'>Twitch security settings</a> Anda karena ini diperlukan untuk streaming."
++TwitchAuth.TwoFactorFail.Text="MizCast Studio tidak dapat terhubung ke akun Twitch Anda. Mohon pastikan autentikasi dua faktor diatur di <a href='https://www.twitch.tv/settings/security'>Twitch security settings</a> Anda karena ini diperlukan untuk streaming."
+ RestreamAuth.Channels="Saluran Restream"
+ Copy.Filters="Salin Filter"
+ Paste.Filters="Tempel Filter"
+@@ -250,11 +250,11 @@ Updater.Skip="Lewati Versi"
+ Updater.NoUpdatesAvailable.Title="Pembaruan belum tersedia"
+ Updater.NoUpdatesAvailable.Text="Saat ini pembaruan belum tersedia"
+ Updater.BranchNotFound.Title="Saluran Pembaruan Dihapus"
+-Updater.BranchNotFound.Text="Saluran pembaruan yang Anda pilih tidak lagi tersedia, OBS telah mengaturnya kembali ke bawaannya."
++Updater.BranchNotFound.Text="Saluran pembaruan yang Anda pilih tidak lagi tersedia, MizCast Studio telah mengaturnya kembali ke bawaannya."
+ Updater.RepairButUpdatesAvailable.Title="Pengecekan Integritas Tidak Tersedia"
+-Updater.RepairButUpdatesAvailable.Text="Pengecekan integritas berkas hanya bisa dilakukan jika ada versi terbaru tersedia. Gunakan Bantuan → Periksa Pembaruan untuk memverifikasi dan memperbarui pemasangan OBS Anda."
++Updater.RepairButUpdatesAvailable.Text="Pengecekan integritas berkas hanya bisa dilakukan jika ada versi terbaru tersedia. Gunakan Bantuan → Periksa Pembaruan untuk memverifikasi dan memperbarui pemasangan MizCast Studio Anda."
+ Updater.RepairConfirm.Title="Konfirmasi Pengecekan Integritas"
+-Updater.RepairConfirm.Text="Memulai pengecekan integritas akan memindai pemasangan OBS Anda jika ada yang korup dan mengunduh kembali berkas yang rusak/diubah. Ini membutuhkan waktu beberapa saat.\n\nAnda yakin ingin lanjut?"
++Updater.RepairConfirm.Text="Memulai pengecekan integritas akan memindai pemasangan MizCast Studio Anda jika ada yang korup dan mengunduh kembali berkas yang rusak/diubah. Ini membutuhkan waktu beberapa saat.\n\nAnda yakin ingin lanjut?"
+ Updater.FailedToLaunch="Gagal menjalankan pembaru"
+ QuickTransitions.SwapScenes="Tukar Pratinjau/Program Adegan Setelah Transisi"
+ QuickTransitions.SwapScenesTT="Tukar pratinjau dan program adegan setelah transisi (jika program adegan asli masih ada).\nIni tidak akan dapat membatalkan perubahan apa pun yang mungkin telah dilakukan pada program adegan asli."
+@@ -339,9 +339,9 @@ ConfirmStop.Text="Apakah Anda yakin ingin berhenti streaming?"
+ ConfirmStopRecord.Title="Berhenti Merekam?"
+ ConfirmStopRecord.Text="Apakah Anda yakin ingin berhenti merekam?"
+ ConfirmBWTest.Title="Mulai Pengujian Bandwidth?"
+-ConfirmBWTest.Text="Anda telah mengonfigurasi OBS dalam mode pengujian bandwidth. Mode ini memungkinkan Anda untuk pengujian jaringan tanpa membuat saluran Anda disiarkan secara langsung. Setelah Anda selesai menguji, Anda harus menonaktifkannya agar penonton dapat melihat tayangan streaming Anda. \n\nApakah Anda ingin melanjutkan?"
++ConfirmBWTest.Text="Anda telah mengonfigurasi MizCast Studio dalam mode pengujian bandwidth. Mode ini memungkinkan Anda untuk pengujian jaringan tanpa membuat saluran Anda disiarkan secara langsung. Setelah Anda selesai menguji, Anda harus menonaktifkannya agar penonton dapat melihat tayangan streaming Anda. \n\nApakah Anda ingin melanjutkan?"
+ ConfirmExit.Title="Output yang Aktif"
+-ConfirmExit.Text="Saat ini OBS masih dalam keadaan aktif. Semua rekaman/streaming akan dinonaktifkan."
++ConfirmExit.Text="Saat ini MizCast Studio masih dalam keadaan aktif. Semua rekaman/streaming akan dinonaktifkan."
+ ConfirmRemove.Title="Konfirmasi Hapus"
+ ConfirmRemove.Text="Apakah Anda yakin ingin menghapus '%1'?"
+ ConfirmRemove.TextMultiple="Apakah Anda yakin ingin menghapus sebanyak %1 item?"
 @@ -378,7 +378,7 @@ Output.NoBroadcast.Title="Tidak Ada Siaran yang Terkonfigurasi"
  Output.NoBroadcast.Text="Anda perlu menyiapkan sebuah siaran sebelum Anda memulai streaming."
  Output.BroadcastStartFailed="Gagal memulai siaran"
@@ -11249,7 +11459,47 @@ index b7bd90d..c8e17d3 100644
  LogUploadDialog.Labels.PrivacyNotice="Mohon membaca <a href='https://obsproject.com/privacy-policy'>Kebijakan Privasi</a> beserta bagian-bagiannya terkait pengunggahan berkas sebelum mengunggah berkas apapun."
  LogUploadDialog.Labels.Progress="Laporan sedang diunggah. Mohon menunggu..."
  LogUploadDialog.Labels.Description.AppLog="Berkas laporan Anda sudah diunggah. Sekarang Anda dapat membagikan tautan URL untuk tujuan pengawakutuan atau dukungan."
-@@ -427,8 +427,8 @@ MissingFiles.NoMissing.Title="Pemeriksaan Kehilangan Berkas"
+@@ -389,28 +389,28 @@ LogUploadDialog.Buttons.AnalyzeURL="Analisa Berkas Laporan"
+ LogUploadDialog.Buttons.RetryButton="Coba Lagi"
+ LogUploadDialog.Errors.Template="Sebuah galat terjadi saat mencoba mengunggah berkas:\n\n%1"
+ LogUploadDialog.Errors.NoLogFile="Tidak ada berkas ditemukan atau berkasnya kosong untuk diunggah."
+-Remux.SourceFile="Rekaman OBS"
++Remux.SourceFile="Rekaman MizCast"
+ Remux.TargetFile="Target Berkas"
+ Remux.Stop="Berhenti Me-Remux"
+ Remux.ClearFinished="Bersihkan Item Sudah Jadi"
+ Remux.ClearAll="Bersihkan Semua"
+-Remux.OBSRecording="Rekaman OBS"
++Remux.OBSRecording="Rekaman MizCast"
+ Remux.FinishedTitle="Remuxing selesai"
+ Remux.Finished="Rekaman telah di-remux"
+ Remux.FinishedError="Rekaman telah di-remux, tetapi berkas mungkin tidak lengkap"
+-Remux.SelectRecording="Pilih Rekaman OBS..."
++Remux.SelectRecording="Pilih Rekaman MizCast..."
+ Remux.SelectTarget="Pilih target berkas..."
+ Remux.FileExistsTitle="Berkas target sudah ada"
+ Remux.FileExists="Berkas target tersebut sudah ada. Apakah Anda ingin menggantikannya?"
+ Remux.ExitUnfinishedTitle="Remuxing sedang diproses"
+ Remux.ExitUnfinished="Remuxing belum selesai, menghentikan sekarang dapat membuat berkas targetnya tidak bisa digunakan.\nApakah Anda yakin ingin menghentikan remuxing?"
+-Remux.HelpText="Seret berkas ke jendela ini untuk di-remux, atau pilih kolom \"Rekaman OBS\" yang kosong untuk memilih berkas."
++Remux.HelpText="Seret berkas ke jendela ini untuk di-remux, atau pilih kolom \"Rekaman MizCast\" yang kosong untuk memilih berkas."
+ Remux.NoFilesAddedTitle="Tidak ada berkas remux-an yang ditambahkan"
+ Remux.NoFilesAdded="Tidak ada berkas yang ditambahkan ke remux. Letakkan sebuah folder yang berisi satu atau lebih berkas video."
+ MissingFiles="Berkas Tidak Ditemukan"
+ MissingFiles.MissingFile="Berkas yang Hilang"
+ MissingFiles.NewFile="Berkas yang Baru"
+-MissingFiles.HelpText="Beberapa berkas hilang sejak terakhir kali Anda menggunakan OBS."
++MissingFiles.HelpText="Beberapa berkas hilang sejak terakhir kali Anda menggunakan MizCast Studio."
+ MissingFiles.Clear="<dihapus>"
+ MissingFiles.NumFound="Ditemukan %1 dari %2"
+ MissingFiles.Search="Cari Direktori..."
+@@ -422,29 +422,29 @@ MissingFiles.Replaced="Diganti"
+ MissingFiles.Cleared="Bersih"
+ MissingFiles.Found="Ditemukan"
+ MissingFiles.AutoSearch="Kecocokan berkas tambahan ditemukan"
+-MissingFiles.AutoSearchText="OBS telah menemukan kecocokan tambahan pada berkas yang hilang dalam direktori tersebut. Apakah Anda ingin menambahkannya?"
++MissingFiles.AutoSearchText="MizCast Studio telah menemukan kecocokan tambahan pada berkas yang hilang dalam direktori tersebut. Apakah Anda ingin menambahkannya?"
+ MissingFiles.NoMissing.Title="Pemeriksaan Kehilangan Berkas"
  MissingFiles.NoMissing.Text="Tidak ada berkas yang terlihat menghilang."
  MacPermissions.MenuAction="Tinjau Perizinan Aplikasi..."
  MacPermissions.Title="Tinjau Perizinan Aplikasi"
@@ -11260,8 +11510,20 @@ index b7bd90d..c8e17d3 100644
  MacPermissions.AccessGranted="Akses Diberikan"
  MacPermissions.RequestAccess="Meminta Akses"
  MacPermissions.OpenPreferences="Buka Preferensi %1"
-@@ -444,7 +444,7 @@ MacPermissions.Item.Accessibility="Aksesibilitas"
- MacPermissions.Item.Accessibility.Details="Pada pemasangan versi sebelumnya, OBS mungkin terdaftar di \"Aksesibilitas\" daripada \"Pemantauan Input\"."
+ MacPermissions.Item.ScreenRecording="Rekaman Layar"
+-MacPermissions.Item.ScreenRecording.Details="OBS perlu izin ini agar dapat menangkap layar Anda."
++MacPermissions.Item.ScreenRecording.Details="MizCast Studio perlu izin ini agar dapat menangkap layar Anda."
+ MacPermissions.Item.Camera="Kamera"
+ MacPermissions.Item.Camera.Details="Izin ini diperlukan agar dapat menangkap konten dari kamera web (webcam) atau kartu penangkap."
+ MacPermissions.Item.Microphone="Mikrofon"
+-MacPermissions.Item.Microphone.Details="OBS perlu izin ini jika Anda ingin menangkap suara mikrofon atau sebuah perangkat audio eksternal Anda."
++MacPermissions.Item.Microphone.Details="MizCast Studio perlu izin ini jika Anda ingin menangkap suara mikrofon atau sebuah perangkat audio eksternal Anda."
+ MacPermissions.Item.InputMonitoring="Pemantauan Input"
+-MacPermissions.Item.InputMonitoring.Details="Izin ini dibutuhkan agar pintasan dapat bekerja selagi OBS berjalan di latar belakang."
++MacPermissions.Item.InputMonitoring.Details="Izin ini dibutuhkan agar pintasan dapat bekerja selagi MizCast Studio berjalan di latar belakang."
+ MacPermissions.Item.Accessibility="Aksesibilitas"
+-MacPermissions.Item.Accessibility.Details="Pada pemasangan versi sebelumnya, OBS mungkin terdaftar di \"Aksesibilitas\" daripada \"Pemantauan Input\"."
++MacPermissions.Item.Accessibility.Details="Pada pemasangan versi sebelumnya, MizCast Studio mungkin terdaftar di \"Aksesibilitas\" daripada \"Pemantauan Input\"."
  MacPermissions.Continue="Selanjutnya"
  SourceLeak.Title="Pembersihan Sumber Galat"
 -SourceLeak.Text="Ada masalah saat mengubah koleksi adegan dan beberapa sumber juga tidak bisa dibongkar muat. Masalah ini biasanya disebabkan oleh plugin yang tidak benar melepas sumber dayanya. Pastikan semua plugin yang digunakan sudah terbaru.\n\nOBS Studio sekarang akan ditutup untuk mencegah potensi kerusakan data."
@@ -11269,18 +11531,38 @@ index b7bd90d..c8e17d3 100644
  Basic.DesktopDevice1="Audio Desktop"
  Basic.DesktopDevice2="Audio Desktop 2"
  Basic.Scene="Adegan"
-@@ -730,8 +730,8 @@ Basic.Settings.General.UpdateChannelDefault="(Bawaan)"
+@@ -482,7 +482,7 @@ Basic.Main.RemigrateSceneCollection.Title="Perbarui Resolusi Koleksi Adegan"
+ Basic.Main.RemigrateSceneCollection.Text="Apakah ingin memperbarui resolusi koleksi adegan \"%1\" agar cocok dengan profil resolusi kanvas %2x%3 saat ini?"
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.Active="Tidak dapat memperbarui resolusi koleksi adegan saat output sedang aktif."
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.UnknownBaseResolution="Gagal memperbarui resolusi koleksi adegan. Resolusi asli tidak diketahui."
+-Basic.Main.RemigrateSceneCollection.CannotMigrate.FailedVideoReset="Atur ulang mustahil: Gagal mengubah resolusi OBS."
++Basic.Main.RemigrateSceneCollection.CannotMigrate.FailedVideoReset="Atur ulang mustahil: Gagal mengubah resolusi MizCast Studio."
+ Basic.Main.RemigrateSceneCollection.CannotMigrate.BaseResolutionMatches="Atur ulang mustahil: Resolusi saat ini sudah menjadi resolusi dasar koleksi adegan."
+ AddProfile.Title="Tambahkan Profil"
+ AddProfile.Text="Silakan masukkan nama profil"
+@@ -729,9 +729,9 @@ Basic.Settings.General.UpdateChannelDisabled="(Nonaktif)"
+ Basic.Settings.General.UpdateChannelDefault="(Bawaan)"
  Basic.Settings.General.EnableAutoUpdates="Otomatis memeriksa pembaruan saat membuka aplikasi"
  Basic.Settings.General.OpenStatsOnStartup="Buka dialog statistik saat aplikasi dijalankan"
- Basic.Settings.General.HideOBSWindowsFromCapture="Sembunyikan jendela OBS dari tangkapan layar"
+-Basic.Settings.General.HideOBSWindowsFromCapture="Sembunyikan jendela OBS dari tangkapan layar"
 -Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="Pengaturan ini akan menyembunyikan semua jendela non-proyektor OBS Studio dari tangkapan oleh OBS \ndan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
 -Basic.Settings.General.HideOBSWindowsFromCapture.Message="Mengaktifkan opsi ini akan menyembunyikan semua jendela non-proyektor OBS Studio dari tangkapan oleh OBS dan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
-+Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="Pengaturan ini akan menyembunyikan semua jendela non-proyektor MizCast Studio dari tangkapan oleh OBS \ndan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
-+Basic.Settings.General.HideOBSWindowsFromCapture.Message="Mengaktifkan opsi ini akan menyembunyikan semua jendela non-proyektor MizCast Studio dari tangkapan oleh OBS dan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
++Basic.Settings.General.HideOBSWindowsFromCapture="Sembunyikan jendela MizCast Studio dari tangkapan layar"
++Basic.Settings.General.HideOBSWindowsFromCapture.Tooltip="Pengaturan ini akan menyembunyikan semua jendela non-proyektor MizCast Studio dari tangkapan oleh MizCast Studio \ndan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
++Basic.Settings.General.HideOBSWindowsFromCapture.Message="Mengaktifkan opsi ini akan menyembunyikan semua jendela non-proyektor MizCast Studio dari tangkapan oleh MizCast Studio dan mempengaruhi aplikasi lain, seperti konferensi, berbagi layar, dukungan remote, tangkapan layar, dan perangkat lunak tangkapan lainnya."
  Basic.Settings.General.WarnBeforeStartingStream="Tampilkan dialog konfirmasi saat memulai streaming"
  Basic.Settings.General.WarnBeforeStoppingStream="Tampilkan dialog konfirmasi saat menghentikan streaming"
  Basic.Settings.General.WarnBeforeStoppingRecord="Tampilkan dialog konfirmasi saat menghentikan rekaman"
-@@ -1186,13 +1186,15 @@ ChangeBG="Atur Warna"
+@@ -1011,7 +1011,7 @@ Basic.Settings.Audio.MeterDecayRate.Slow="Lambat (PPM Tipe II)"
+ Basic.Settings.Audio.PeakMeterType="Tipe Peak Meter"
+ Basic.Settings.Audio.PeakMeterType.TruePeak="True Peak (Penggunaan CPU lebih tinggi)"
+ Basic.Settings.Audio.MultichannelWarning.Enabled="PERINGATAN: Audio suara surround diaktifkan."
+-Basic.Settings.Audio.MultichannelWarning="Jika streaming, periksa untuk melihat apakah layanan streaming Anda mendukung dua fitur ini. Yakni, ingest suara surround dan pemutaran suara surround. Contohnya, Facebook 360 Live mendukung penuh suara surround; YouTube Live mendukung ingest audio 5.1 (dan pemutarannya di TV).\n\nFilter audio OBS kompatibel dengan suara surround, meskipun dukungan plugin VST tidak dijamin."
++Basic.Settings.Audio.MultichannelWarning="Jika streaming, periksa untuk melihat apakah layanan streaming Anda mendukung dua fitur ini. Yakni, ingest suara surround dan pemutaran suara surround. Contohnya, Facebook 360 Live mendukung penuh suara surround; YouTube Live mendukung ingest audio 5.1 (dan pemutarannya di TV).\n\nFilter audio MizCast Studio kompatibel dengan suara surround, meskipun dukungan plugin VST tidak dijamin."
+ Basic.Settings.Audio.MultichannelWarning.Title="Aktifkan audio suara surround?"
+ Basic.Settings.Audio.MultichannelWarning.Confirm="Anda yakin ingin mengaktifkan audio suara surround?"
+ Basic.Settings.Audio.Devices="Perangkat Global Audio"
+@@ -1186,15 +1186,17 @@ ChangeBG="Atur Warna"
  CustomColor="Sesuaikan Warna"
  BrowserSource.EnableHardwareAcceleration="Aktifkan Akselerasi Perangkat Keras Sumber Peramban"
  About="Tentang"
@@ -11296,17 +11578,35 @@ index b7bd90d..c8e17d3 100644
 -About.Contribute="Dukung proyek OBS"
 +About.Contribute="MizCast Studio oleh Mizui Studio"
  AddUrl.Title="Tambahkan Sumber melalui URL"
- AddUrl.Text="Anda telah menyeret URL ke OBS. Ini secara otomatis akan menambahkan tautan sebagai sumber. Lanjutkan?"
+-AddUrl.Text="Anda telah menyeret URL ke OBS. Ini secara otomatis akan menambahkan tautan sebagai sumber. Lanjutkan?"
++AddUrl.Text="Anda telah menyeret URL ke MizCast Studio. Ini secara otomatis akan menambahkan tautan sebagai sumber. Lanjutkan?"
  ResizeOutputSizeOfSource="Ubah ukuran output (ukuran sumber)"
-@@ -1209,7 +1211,7 @@ Importer.AutomaticCollectionPrompt="Cari Koleksi Adegan Secara Otomatis"
- Importer.AutomaticCollectionText="OBS dapat mencari koleksi adegan yang dapat diimpor secara otomatis dari program pihak ketiga yang didukung. Apakah Anda ingin OBS menemukan koleksi untuk Anda secara otomatis?\n\nAnda dapat mengubah ini nanti di Pengaturan > Umum > Pengimpor."
+ ResizeOutputSizeOfSource.Text="Resolusi dasar dan output akan diubah ukuran nya menjadi ukuran sumber saat ini."
+ ResizeOutputSizeOfSource.Continue="Apakah Anda ingin melanjutkan?"
+@@ -1206,11 +1208,11 @@ Importer.HelpText="Tambahkan berkas ke jendela ini untuk mengimpor koleksi dari
+ Importer.Path="Jalur Koleksi"
+ Importer.Program="Aplikasi yg Terdeteksi"
+ Importer.AutomaticCollectionPrompt="Cari Koleksi Adegan Secara Otomatis"
+-Importer.AutomaticCollectionText="OBS dapat mencari koleksi adegan yang dapat diimpor secara otomatis dari program pihak ketiga yang didukung. Apakah Anda ingin OBS menemukan koleksi untuk Anda secara otomatis?\n\nAnda dapat mengubah ini nanti di Pengaturan > Umum > Pengimpor."
++Importer.AutomaticCollectionText="MizCast Studio dapat mencari koleksi adegan yang dapat diimpor secara otomatis dari program pihak ketiga yang didukung. Apakah Anda ingin MizCast Studio menemukan koleksi untuk Anda secara otomatis?\n\nAnda dapat mengubah ini nanti di Pengaturan > Umum > Pengimpor."
  Importer.SelectFile="Telusuri..."
  Restart="Aktifkan Ulang"
 -NeedsRestart="OBS Studio perlu diaktifkan ulang. Apakah Anda ingin mengaktifkan ulang sekarang?"
+-LoadProfileNeedsRestart="Profil mengandung pengaturan yang membutuhkan pengaktifan ulang OBS:\n%1\n\nApakah Anda ingin mengaktifkan ulang OBS agar pengaturan tersebut di terapkan?"
 +NeedsRestart="MizCast Studio perlu diaktifkan ulang. Apakah Anda ingin mengaktifkan ulang sekarang?"
- LoadProfileNeedsRestart="Profil mengandung pengaturan yang membutuhkan pengaktifan ulang OBS:\n%1\n\nApakah Anda ingin mengaktifkan ulang OBS agar pengaturan tersebut di terapkan?"
++LoadProfileNeedsRestart="Profil mengandung pengaturan yang membutuhkan pengaktifan ulang MizCast Studio:\n%1\n\nApakah Anda ingin mengaktifkan ulang MizCast Studio agar pengaturan tersebut di terapkan?"
  ContextBar.NoSelectedSource="Tak ada sumber yg dipilih"
  ContextBar.MediaControls.PlayMedia="Putar Media"
+ ContextBar.MediaControls.PauseMedia="Jeda Media"
+@@ -1299,7 +1301,7 @@ FailedToStartStream.FailedToCreateMultitrackVideoService="Gagal untuk membuat la
+ FailedToStartStream.FailedToCreateMultitrackVideoOutput="Gagal untuk membuat video multitrack ber-output RTMP"
+ FailedToStartStream.EncoderNotAvailable="NVENC tidak tersedia.\n\nGagal untuk mencari tipe pengkodean '%1'"
+ FailedToStartStream.FailedToCreateVideoEncoder="Gagal untuk membuat pengkodean video '%1' (tipe: '%2')"
+-FailedToStartStream.FailedToGetOBSVideoInfo="Gagal untuk mendapatkan info video OBS ketika membuat pengkodean '%1' (type: '%2')"
++FailedToStartStream.FailedToGetOBSVideoInfo="Gagal untuk mendapatkan info video MizCast Studio ketika membuat pengkodean '%1' (type: '%2')"
+ FailedToStartStream.FailedToCreateAudioEncoder="Gagal untuk membuat pengkodean audio"
+ FailedToStartStream.NoRTMPURLInConfig="Konfigurasi tidak mengandung target URL streaming RTMP(S) "
+ FailedToStartStream.FallbackToDefault="Memulai streaming menggunakan %1 gagal; Anda ingin mencoba lagi menggunakan pengaturan pengkodean tunggal?"
 @@ -1318,7 +1320,7 @@ MultitrackVideo.IncompatibleSettings.AudioChannelsSingle="[Audio → Umum → Sa
  MultitrackVideo.IncompatibleSettings.AudioChannelsMultiple="%1 membutuhkan berbagai pengaturan yang berbeda untuk [Audio → Umum → Saluran]"
  Basic.OpenPluginManager="Pengelola Plugin"
@@ -11546,6 +11846,28 @@ index 9660008..a586474 100644
  	ui->textBrowser->setHtml(text);
  }
  
+diff --git a/frontend/dialogs/OBSYoutubeActions.cpp b/frontend/dialogs/OBSYoutubeActions.cpp
+index 87bc236..fdd142e 100644
+--- a/frontend/dialogs/OBSYoutubeActions.cpp
++++ b/frontend/dialogs/OBSYoutubeActions.cpp
+@@ -404,7 +404,7 @@ bool OBSYoutubeActions::CreateEventAction(YoutubeApiWrappers *api, BroadcastDesc
+ 	}
+ 
+ 	if (!stream_later || ready_broadcast) {
+-		stream = {"", "", "OBS Studio Video Stream"};
++		stream = {"", "", "MizCast Studio Video Stream"};
+ 		if (!apiYouTube->InsertStream(stream)) {
+ 			blog(LOG_DEBUG, "No stream created.");
+ 			return false;
+@@ -453,7 +453,7 @@ bool OBSYoutubeActions::ChooseAnEventAction(YoutubeApiWrappers *api, StreamDescr
+ 		stream.title = title.c_str();
+ 		api->SetBroadcastId(selectedBroadcast);
+ 	} else {
+-		stream = {"", "", "OBS Studio Video Stream"};
++		stream = {"", "", "MizCast Studio Video Stream"};
+ 		if (!apiYouTube->InsertStream(stream)) {
+ 			blog(LOG_DEBUG, "No stream created.");
+ 			return false;
 diff --git a/frontend/forms/OBSAbout.ui b/frontend/forms/OBSAbout.ui
 index ee271ba..366c734 100644
 --- a/frontend/forms/OBSAbout.ui
@@ -17750,8 +18072,21 @@ zTJFJ))yiDv$F6gzYYzDV7pGqV<nbY8lWyomTbfnpcfqA^1!rv=S9^0Ri0ebgF5MsK
 zkGI&JlR~lMIkCYei^9c4#Z<WmC&$zBA5J4UF8Crd3{;x_<ELK#x%1T-h-I=3W@&uW
 R^Uuf62wh{H+G{Si{}1Mw2+{xm
 
+diff --git a/frontend/oauth/AuthListener.cpp b/frontend/oauth/AuthListener.cpp
+index 1c955cc..33b0027 100644
+--- a/frontend/oauth/AuthListener.cpp
++++ b/frontend/oauth/AuthListener.cpp
+@@ -17,7 +17,7 @@ static const QString serverResponseHeader = QStringLiteral("HTTP/1.0 200 OK\n"
+ 							   "Content-Type: text/html; charset=UTF-8\n"
+ 							   "Server: OBS Studio\n"
+ 							   "\n"
+-							   "<html><head><title>OBS Studio"
++							   "<html><head><title>MizCast Studio"
+ 							   "</title></head>");
+ 
+ static const QString responseTemplate = "<center>"
 diff --git a/frontend/obs-main.cpp b/frontend/obs-main.cpp
-index 96248b4..ab3d1e0 100644
+index 96248b4..853c840 100644
 --- a/frontend/obs-main.cpp
 +++ b/frontend/obs-main.cpp
 @@ -72,7 +72,10 @@ bool opt_start_virtualcam = false;
@@ -17766,6 +18101,24 @@ index 96248b4..ab3d1e0 100644
  bool opt_disable_missing_files_check = false;
  string opt_starting_collection;
  string opt_starting_profile;
+@@ -514,7 +517,7 @@ static int run_program(fstream &logFile, int argc, char *argv[])
+ 
+ 	if (!isInBundle()) {
+ 		blog(LOG_ERROR,
+-		     "OBS cannot be run as a standalone binary on macOS. Run the Application bundle instead.");
++		     "MizCast Studio cannot be run as a standalone binary on macOS. Run the Application bundle instead.");
+ 		return ret;
+ 	}
+ #endif
+@@ -765,7 +768,7 @@ static void main_crash_handler(const char *format, va_list args, void * /* param
+ 
+ 	string finalMessage = string(message_buffer.get(), message_buffer.get() + size);
+ 
+-	int ret = MessageBoxA(NULL, finalMessage.c_str(), "OBS has crashed!", MB_YESNO | MB_ICONERROR | MB_TASKMODAL);
++	int ret = MessageBoxA(NULL, finalMessage.c_str(), "MizCast Studio has crashed!", MB_YESNO | MB_ICONERROR | MB_TASKMODAL);
+ 
+ 	if (ret == IDYES) {
+ 		size_t len = strlen(text);
 @@ -824,7 +827,7 @@ static inline bool arg_is(const char *arg, const char *long_form, const char *sh
  
  #ifdef _WIN32
@@ -17784,10 +18137,85 @@ index 96248b4..ab3d1e0 100644
  			exit(0);
  		}
  	}
+diff --git a/frontend/updater/http.cpp b/frontend/updater/http.cpp
+index 746c84f..0575657 100644
+--- a/frontend/updater/http.cpp
++++ b/frontend/updater/http.cpp
+@@ -74,7 +74,7 @@ bool HTTPPostData(const wchar_t *url, const BYTE *data, int dataLen, const wchar
+ 	/* -------------------------------------- *
+ 	 * connect to server                      */
+ 
+-	hSession = WinHttpOpen(L"OBS Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
++	hSession = WinHttpOpen(L"MizCast Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+ 			       WINHTTP_NO_PROXY_BYPASS, 0);
+ 	if (!hSession) {
+ 		*responseCode = -1;
+diff --git a/frontend/updater/updater.cpp b/frontend/updater/updater.cpp
+index 86bdb9c..cc88b4a 100644
+--- a/frontend/updater/updater.cpp
++++ b/frontend/updater/updater.cpp
+@@ -428,7 +428,7 @@ bool DownloadWorkerThread()
+ 
+ 	const DWORD compressionFlags = WINHTTP_DECOMPRESSION_FLAG_ALL;
+ 
+-	HttpHandle hSession = WinHttpOpen(L"OBS Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
++	HttpHandle hSession = WinHttpOpen(L"MizCast Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+ 					  WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+ 	if (!hSession) {
+ 		downloadThreadFailure = true;
+@@ -1217,7 +1217,7 @@ static bool UpdateVSRedists()
+ 
+ 	const DWORD compressionFlags = WINHTTP_DECOMPRESSION_FLAG_ALL;
+ 
+-	HttpHandle hSession = WinHttpOpen(L"OBS Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
++	HttpHandle hSession = WinHttpOpen(L"MizCast Studio Updater/3.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+ 					  WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+ 	if (!hSession) {
+ 		Status(L"VC Redist Update failed: Couldn't create session");
+@@ -2093,7 +2093,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR lpCmdLine, int)
+ 
+ 	if (!IsWindows10OrGreater()) {
+ 		MessageBox(nullptr,
+-			   L"OBS Studio 28 and newer no longer support Windows 7,"
++			   L"MizCast Studio 28 and newer no longer support Windows 7,"
+ 			   L" Windows 8, or Windows 8.1. You can disable the"
+ 			   L" following setting to opt out of future updates:"
+ 			   L" Settings → General → General → Automatically check"
+@@ -2106,7 +2106,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR lpCmdLine, int)
+ 
+ 		WinHandle hMutex = OpenMutex(SYNCHRONIZE, false, L"OBSUpdaterRunningAsNonAdminUser");
+ 		if (hMutex) {
+-			MessageBox(nullptr, L"OBS Studio Updater must be run as an administrator.", L"Updater Error",
++			MessageBox(nullptr, L"MizCast Studio Updater must be run as an administrator.", L"Updater Error",
+ 				   MB_ICONWARNING);
+ 			return 2;
+ 		}
+diff --git a/frontend/utility/CrashHandler.cpp b/frontend/utility/CrashHandler.cpp
+index 15b780f..3121400 100644
+--- a/frontend/utility/CrashHandler.cpp
++++ b/frontend/utility/CrashHandler.cpp
+@@ -80,7 +80,7 @@ std::pair<OBS::TimePoint, std::string> buildCrashLogUploadContent(OBS::PlatformT
+ 
+ 	switch (platformType) {
+ 	case OBS::PlatformType::Windows:
+-		uploadLogMessage << "OBS " << App()->GetVersionString(false) << " crash file uploaded at "
++		uploadLogMessage << "MizCast Studio " << App()->GetVersionString(false) << " crash file uploaded at "
+ 				 << std::put_time(&uploadTimeLocal, "%Y-%m-%d, %X") << "\n\n"
+ 				 << crashLogFileContent;
+ 		break;
 diff --git a/frontend/widgets/OBSBasic.cpp b/frontend/widgets/OBSBasic.cpp
-index 049a8b8..6fdc34c 100644
+index 049a8b8..0b3cfb2 100644
 --- a/frontend/widgets/OBSBasic.cpp
 +++ b/frontend/widgets/OBSBasic.cpp
+@@ -337,7 +337,7 @@ OBSBasic::OBSBasic(QWidget *parent) : OBSMainWindow(parent), undo_s(ui), ui(new
+ 	installEventFilter(shortcutFilter);
+ 
+ 	stringstream name;
+-	name << "OBS " << App()->GetVersionString();
++	name << "MizCast Studio " << App()->GetVersionString();
+ 	blog(LOG_INFO, "%s", name.str().c_str());
+ 	blog(LOG_INFO, "---------------------------------");
+ 
 @@ -457,7 +457,17 @@ OBSBasic::OBSBasic(QWidget *parent) : OBSMainWindow(parent), undo_s(ui), ui(new
  	QPoint newPos = curPos + statsDockPos;
  	statsDock->move(newPos);
@@ -17824,6 +18252,19 @@ index 049a8b8..6fdc34c 100644
  	if (safe_mode) {
  		name << " (" << Str("TitleBar.SafeMode") << ")";
  	}
+diff --git a/frontend/widgets/OBSBasic_MainControls.cpp b/frontend/widgets/OBSBasic_MainControls.cpp
+index 97db563..cbe03c3 100644
+--- a/frontend/widgets/OBSBasic_MainControls.cpp
++++ b/frontend/widgets/OBSBasic_MainControls.cpp
+@@ -288,7 +288,7 @@ void OBSBasic::UploadLog(const char *subdir, const char *file, const LogUploadTy
+ 	ui->menuLogFiles->setEnabled(false);
+ 
+ 	stringstream ss;
+-	ss << "OBS " << App()->GetVersionString(false) << " log file uploaded at " << CurrentDateTimeString()
++	ss << "MizCast Studio " << App()->GetVersionString(false) << " log file uploaded at " << CurrentDateTimeString()
+ 	   << ((uploadType == OBS::LogFileType::CurrentAppLog) ? " (Active Log)" : " (Complete Log)") << "\n\n"
+ 	   << fileString;
+ 
 diff --git a/frontend/widgets/OBSBasic_SysTray.cpp b/frontend/widgets/OBSBasic_SysTray.cpp
 index d2a2c3a..2c47adb 100644
 --- a/frontend/widgets/OBSBasic_SysTray.cpp
@@ -17846,6 +18287,19 @@ index d2a2c3a..2c47adb 100644
  	}
  }
  
+diff --git a/frontend/widgets/OBSBasic_Transitions.cpp b/frontend/widgets/OBSBasic_Transitions.cpp
+index bd34efb..8a5bb10 100644
+--- a/frontend/widgets/OBSBasic_Transitions.cpp
++++ b/frontend/widgets/OBSBasic_Transitions.cpp
+@@ -77,7 +77,7 @@ void OBSBasic::InitDefaultTransitions()
+ 	// obs-transitions failed to load for whatever reason.
+ 	if (!fadeTransition || !cutTransition) {
+ 		// FIXME: https://github.com/obsproject/obs-studio/issues/13394
+-		throw "InitDefaultTransitions: Could not load default transitions. Try re-installing OBS Studio from "
++		throw "InitDefaultTransitions: Could not load default transitions. Try re-installing MizCast Studio from "
+ 		      "<a href=\"https://obsproject.com/\">obsproject.com</a>.";
+ 	}
+ 
 diff --git a/frontend/widgets/OBSBasic_Updater.cpp b/frontend/widgets/OBSBasic_Updater.cpp
 index 75dac42..5244cff 100644
 --- a/frontend/widgets/OBSBasic_Updater.cpp
@@ -17862,3 +18316,16 @@ index 75dac42..5244cff 100644
  #if _WIN32
  	ui->actionCheckForUpdates->setEnabled(false);
  	ui->actionRepair->setEnabled(false);
+diff --git a/frontend/wizards/AutoConfigStreamPage.cpp b/frontend/wizards/AutoConfigStreamPage.cpp
+index 8efdab7..66dcf99 100644
+--- a/frontend/wizards/AutoConfigStreamPage.cpp
++++ b/frontend/wizards/AutoConfigStreamPage.cpp
+@@ -299,7 +299,7 @@ void AutoConfigStreamPage::OnOAuthStreamKeyConnected()
+ 
+ 				/* Create throwaway stream key for bandwidth test */
+ 				if (ui->doBandwidthTest->isChecked()) {
+-					StreamDescription stream = {"", "", "OBS Studio Test Stream"};
++					StreamDescription stream = {"", "", "MizCast Studio Test Stream"};
+ 					if (ytAuth->InsertStream(stream)) {
+ 						ui->key->setText(stream.name);
+ 					}
