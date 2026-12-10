@@ -1,0 +1,16 @@
+[package]
+name = "mizcast-helper"
+version = "0.1.0"
+edition = "2021"
+description = "Helper CLI MizCast Studio: cek MizTiktok, daftar URL overlay, dan backup config. Std-only, tanpa crate eksternal."
+license = "GPL-2.0-or-later"
+
+[[bin]]
+name = "mizcast-helper"
+path = "src/main.rs"
+
+# Sengaja TANPA [dependencies]: hanya std, supaya build ringan dan
+# tidak perlu mengunduh apa pun dari crates.io.
+
+[profile.release]
+opt-level = 3

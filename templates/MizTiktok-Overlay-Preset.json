@@ -1,0 +1,112 @@
+{
+    "_catatan": "Preset MizCast (bukan format bawaan OBS). URL overlay MizTiktok lokal; ganti session dengan hasil Copy URL di dashboard MizTiktok. Tambahkan sebagai Browser Source, atau ganti URL pada Browser Source yang sudah ada di scene collection MizCast.",
+    "dashboard": "http://localhost:3001/dashboard",
+    "websocket": "ws://localhost:3005",
+    "pola_url_overlay": "http://localhost:3001/overlay/<nama>/?session=GANTI_DENGAN_SESSION_DARI_COPY_URL_MIZTIKTOK&port=3005",
+    "overlay_terpasang_di_template": [
+        {
+            "nama": "alertbox",
+            "fungsi": "Alert gabungan gift/follow/share/subscribe",
+            "scene": "Live TikTok / Live",
+            "ukuran_vertikal": [
+                1080,
+                1920
+            ],
+            "ukuran_horizontal": [
+                1920,
+                1080
+            ],
+            "default": "nyala"
+        },
+        {
+            "nama": "dockchat",
+            "fungsi": "Chat TikTok Live",
+            "scene": "Live TikTok / Live",
+            "ukuran_vertikal": [
+                620,
+                520
+            ],
+            "ukuran_horizontal": [
+                520,
+                440
+            ],
+            "default": "mati (opsional)"
+        },
+        {
+            "nama": "starting",
+            "fungsi": "Layar Starting Soon animasi MizTiktok",
+            "scene": "Starting Soon",
+            "ukuran_vertikal": [
+                1080,
+                1920
+            ],
+            "ukuran_horizontal": [
+                1920,
+                1080
+            ],
+            "default": "mati (opsional, pengganti teks bawaan)"
+        },
+        {
+            "nama": "brb",
+            "fungsi": "Layar BRB animasi MizTiktok",
+            "scene": "BRB",
+            "ukuran_vertikal": [
+                1080,
+                1920
+            ],
+            "ukuran_horizontal": [
+                1920,
+                1080
+            ],
+            "default": "mati (opsional)"
+        },
+        {
+            "nama": "ending",
+            "fungsi": "Layar Ending/terima kasih animasi MizTiktok",
+            "scene": "Ending",
+            "ukuran_vertikal": [
+                1080,
+                1920
+            ],
+            "ukuran_horizontal": [
+                1920,
+                1080
+            ],
+            "default": "mati (opsional)"
+        }
+    ],
+    "overlay_lain_yang_tersedia_di_miztiktok": [
+        "absen",
+        "activity",
+        "branding",
+        "clock",
+        "cointhon",
+        "combo",
+        "commands",
+        "effects",
+        "follow",
+        "gift",
+        "giveaway",
+        "goals",
+        "hud",
+        "hype",
+        "join",
+        "leaderboard",
+        "like",
+        "likeboard",
+        "milestone",
+        "podium",
+        "poll",
+        "share",
+        "socials",
+        "soundalert",
+        "subathon",
+        "ticker",
+        "timer",
+        "tts",
+        "viewer",
+        "webcam"
+    ],
+    "parameter_tema": "Tambahkan &theme=mizui|neon|sakura|gold|pixel|minimal pada URL overlay (default mizui).",
+    "mode_demo": "Tambahkan &demo=1 untuk pratinjau tanpa live."
+}

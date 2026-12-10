@@ -1,0 +1,12 @@
+[
+    {
+        "title": "MizTiktok Dashboard",
+        "url": "http://localhost:3001/dashboard",
+        "uuid": "8ecabd47-9f31-5652-a38b-ffaabcada16a"
+    },
+    {
+        "title": "MizTiktok Chat",
+        "url": "http://localhost:3001/overlay/dockchat/?session=GANTI_DENGAN_SESSION_DARI_COPY_URL_MIZTIKTOK&port=3005",
+        "uuid": "64288ffb-cc88-5e87-850f-232b48b5110a"
+    }
+]
